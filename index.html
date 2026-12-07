@@ -175,6 +175,19 @@
 .real-home .feat-seven .feat-btn-primary:hover { background:#ff5aa6; }
 .real-home .feat-seven .feat-btn-ghost { border:1px solid rgba(255,47,143,.45); color:#FF2F8F; }
 .real-home .feat-seven .feat-btn-ghost:hover { border-color:#FF2F8F; background:rgba(255,47,143,.08); }
+/* 2026-12-07: Seven course card (Johns Hopkins Odyssey) in JHU brand colours per Matt: Heritage Blue #002D72,
+   Spirit Blue #68ACE5, Medium Blue #0077D8, Gold #F1C400 (brand.jhu.edu). Colours only: no JHU shield, seal or logo. */
+.real-home .feat-jhu { background:#002D72; border-top:4px solid #68ACE5; }
+.real-home .feat-jhu .feat-pill { background:#68ACE5; color:#002D72; }
+.real-home .feat-jhu .feat-title { font-family:'Lora',Georgia,serif; font-weight:700; font-size:24px; text-transform:uppercase; color:#FFFFFF; }
+.real-home .feat-jhu .feat-desc { color:rgba(255,255,255,.82); }
+.real-home .feat-jhu .feat-btn-primary { background:#F1C400; color:#002D72; }
+.real-home .feat-jhu .feat-btn-primary:hover { background:#FFD43B; }
+.real-home .course-panel { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px 18px; text-align:center; background:linear-gradient(180deg, #0077D8 0%, #002D72 72%); }
+.real-home .course-panel-kicker { font-family:'Source Serif 4',Georgia,serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#FFFFFF; }
+.real-home .course-panel-seven { font-family:'Lora',Georgia,serif; font-weight:700; font-size:clamp(90px,30cqw,150px); line-height:.9; color:#F1C400; }
+.real-home .course-panel-title { font-family:'Lora',Georgia,serif; font-weight:700; font-size:20px; line-height:1.2; text-transform:uppercase; letter-spacing:.04em; color:#FFFFFF; }
+.real-home .course-panel-q { font-family:'Lora',Georgia,serif; font-style:italic; font-size:16px; color:#68ACE5; }
 .real-home .feat-ni { background:#121915; border-top:4px solid #6E8C79; }
 .real-home .feat-ni .feat-pill { background:#6E8C79; color:#121915; }
 .real-home .feat-ni .feat-title { font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-style:italic; font-size:30px; color:#EDE9E2; }
@@ -654,15 +667,23 @@
         </div>
       </div>
 
-      <div class="feature-card feat-ni">
-        <div class="feat-cover-lg"><img loading="lazy" decoding="async" width="800" height="1200" src="assets/cover_noble.webp" alt="Noble Island – a novel by m kirk" onerror="this.classList.add('img-missing')"></div>
+      <!-- 2026-12-07 per Matt: Noble Island shelved from the home page for now (its page stays live);
+           this slot now announces his Johns Hopkins Odyssey course on Seven. Dates per Matt:
+           Thursdays from the semester start, 28 Jan to 4 Mar 2027. -->
+      <div class="feature-card feat-jhu feat-course">
+        <div class="feat-cover-lg course-panel" role="img" aria-label="The Trouble with Seven, a Johns Hopkins Odyssey course">
+          <span class="course-panel-kicker">Johns Hopkins &middot; Odyssey</span>
+          <span class="course-panel-seven">7</span>
+          <span class="course-panel-title">The Trouble <span style="white-space:nowrap">with Seven</span></span>
+          <span class="course-panel-q">Discovered or invented?</span>
+        </div>
         <div class="feat-body">
-          <span class="feat-pill">Currently writing</span>
-          <h2 class="feat-title">Noble Island</h2>
-          <p class="feat-desc">Magical realism. Early-stage.</p>
+          <span class="feat-pill">Teaching this winter</span>
+          <h2 class="feat-title">The Trouble <span style="white-space:nowrap">with Seven</span></h2>
+          <p class="feat-desc">Was seven discovered or invented? A Johns Hopkins Odyssey course, Thursdays, 28 January to 4 March 2027.</p>
         </div>
         <div class="feat-ctas">
-          <a href="mkirk-nobelisland.html" class="feat-btn feat-btn-ghost">Learn more</a>
+          <a href="https://events.jhu.edu/form/ody-27-troublewithseven-v" target="_blank" rel="noopener" class="feat-btn feat-btn-primary">Learn more and register</a>
         </div>
       </div>
 
