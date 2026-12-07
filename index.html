@@ -425,7 +425,8 @@
 .real-home .featured-book-btn-ghost { border:1px solid var(--feat-accent, var(--sage)); color: var(--feat-title-color,#fff); }
 .real-home .featured-book-btn-ghost:hover { background: rgba(255,255,255,.06); }
 /* Per-book accent presets – pick one by adding the matching class to .featured-book-inner */
-.real-home .featured-book-inner.feat-wrath   { --feat-bg:#38181B; --feat-border:rgba(139,107,61,.35); --feat-accent:#8B6B3D; --feat-title-color:#F2F0EC; }
+.real-home .featured-book-inner.feat-wrath   { --feat-bg:#6B1A24; --feat-border:rgba(212,175,106,.45); --feat-accent:#D4AF6A; --feat-title-color:#F2F0EC; } /* 2026-12-07 per Matt: Victoria Cross crimson (ribbon) with bright bronze (cross); was #38181B */
+.real-home .featured-book-inner.feat-wrath .featured-book-tagline { color: rgba(242,240,236,.88); }
 .real-home .featured-book-inner.feat-balance { --feat-bg:#0D1B2A; --feat-border:rgba(201,168,92,.35); --feat-accent:#C9A85C; --feat-title-color:#EDE9E2; }
 .real-home .featured-book-inner.feat-seven   { --feat-bg:#241A45; --feat-border:rgba(255,47,143,.3); --feat-accent:#FF2F8F; --feat-title-color:#F6EFE0; }
 .real-home .featured-book-inner.feat-clutch  { --feat-bg:#000000; --feat-border:rgba(184,143,70,.35); --feat-accent:#B88F46; --feat-title-color:#EDE5D6; }
@@ -525,26 +526,26 @@
 </nav>
 
 <!-- ============================================================
-     FEATURED BOOK MODULE – currently featuring: CLUTCH (swapped from
-     WRATH 2026-09-06 per Matt, to lead with the CLUTCH launch).
+     FEATURED BOOK MODULE – currently featuring: WRATH (swapped from
+     CLUTCH 2026-12-07 per Matt, three weeks before publication).
      TO ROTATE: swap the modifier class on .featured-book-inner
      (feat-wrath / feat-balance / feat-seven / feat-clutch / feat-nab
      / feat-ft – presets defined above), then swap the eyebrow/cover/
      title/tagline/status/CTAs below to match. One book at a time.
      ============================================================ -->
 <section class="featured-book">
-  <div class="featured-book-inner feat-clutch">
-    <img width="800" height="1200" class="real-cover featured-book-cover" style="margin:0;aspect-ratio:2/3;" src="assets/clutch_cover.webp" alt="CLUTCH – by Matt Goode" onerror="this.outerHTML='&lt;div class=&quot;cover-placeholder&quot; style=&quot;aspect-ratio:2/3;border-color:#B88F46;margin:0;&quot;&gt;&lt;span class=&quot;cp-flag&quot; style=&quot;font-size:10.5px;&quot;&gt;Placeholder cover&lt;/span&gt;&lt;span class=&quot;cp-title&quot; style=&quot;font-family:\'Exo 2\',sans-serif;font-weight:800;text-transform:uppercase;&quot;&gt;Clutch&lt;/span&gt;&lt;/div&gt;'">
+  <div class="featured-book-inner feat-wrath">
+    <img width="800" height="1200" class="real-cover featured-book-cover" style="margin:0;aspect-ratio:2/3;border:1px solid #D9D4CA;" src="assets/cover_wrath_c2.jpg" alt="The Wrath of Archie Ellis, a novel of Passchendaele, 1917, by m kirk – book cover">
     <div>
-      <div class="featured-book-eyebrow">New Release</div>
-      <h2 class="featured-book-title" style="font-family:'Exo 2',sans-serif;font-weight:800;font-size:clamp(20px,4.8vw,40px);letter-spacing:.04em;">CLUTCH</h2>
-      <p class="featured-book-tagline">How leaders build systems that run without them. Leadership built to run without you in the room &ndash; out now in paperback. Bring a pencil.</p>
-      <div class="featured-book-status">Out Now</div>
+      <div class="featured-book-eyebrow">Forthcoming from The Fern</div>
+      <h2 class="featured-book-title" style="font-family:'GFS Didot',serif;font-weight:700;font-size:clamp(20px,4.2vw,36px);text-transform:uppercase;letter-spacing:.01em;">The Wrath of <span style="white-space:nowrap">Archie Ellis</span></h2>
+      <p class="featured-book-tagline">A novel of Passchendaele, 1917. <em>The wrath of Archie Ellis destroyed two hundred and forty-seven men.</em></p>
+      <div class="featured-book-status">Publishes 29 Dec</div>
     </div>
     <div class="featured-book-ctas">
-      <a href="https://www.amazon.com/dp/B0HHFGV2MT" target="_blank" rel="noopener" class="featured-book-btn featured-book-btn-primary">Buy on Amazon</a>
-      <a href="mkirk-clutch-review.html" class="featured-book-btn featured-book-btn-ghost">Leave a review</a>
-      <a href="https://thatsgoodedesign.com/clutch/" class="featured-book-btn featured-book-btn-ghost">Learn more</a>
+      <a href="/wrath-launch/" class="featured-book-btn featured-book-btn-primary">Tell me on publication day</a>
+      <a href="mkirk-wrath-chapter.html" class="featured-book-btn featured-book-btn-ghost">Read a free chapter</a>
+      <a href="mkirk-wrath.html" class="featured-book-btn featured-book-btn-ghost">Learn more</a>
     </div>
   </div>
 </section>
@@ -624,16 +625,16 @@
       </div>
 
       <div class="feature-card feat-wrath">
-        <div class="feat-cover-lg"><img loading="lazy" decoding="async" width="700" height="1030" src="assets/cover_wrath.png" alt="The Wrath of Archie Ellis – book cover" onerror="this.classList.add('img-missing')"></div>
+        <div class="feat-cover-lg"><img loading="lazy" decoding="async" width="800" height="1200" src="assets/cover_wrath_c2.jpg" alt="The Wrath of Archie Ellis, a novel of Passchendaele, 1917, by m kirk – book cover" onerror="this.classList.add('img-missing')"></div>
         <div class="feat-body">
           <span class="feat-pill">Publishes 29 Dec</span>
-          <h2 class="feat-title">The Wrath of Archie Ellis</h2>
+          <h2 class="feat-title">The Wrath of <span style="white-space:nowrap">Archie Ellis</span></h2>
           <p class="feat-desc">A novel of Passchendaele, 1917.</p>
         </div>
         <div class="feat-ctas">
-          <!-- 2026-09-24: pre-launch CTAs per Matt – ARC call + free chapter replace the inactive
-               Buy on Amazon / Leave a review buttons. Swap back at launch. -->
-          <a href="/wrath-arc/" class="feat-btn feat-btn-primary">Request an ARC</a>
+          <!-- 2026-12-07: ARC call retired per Matt (advance copies went out in October); publication-day
+               signup leads until buy links go live on 29 Dec. -->
+          <a href="/wrath-launch/" class="feat-btn feat-btn-primary">Tell me on publication day</a>
           <a href="mkirk-wrath-chapter.html" class="feat-btn feat-btn-ghost">Read a free chapter</a>
           <a href="mkirk-wrath.html" class="feat-btn feat-btn-ghost">Learn more</a>
         </div>
