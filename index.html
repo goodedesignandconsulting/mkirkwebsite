@@ -175,19 +175,30 @@
 .real-home .feat-seven .feat-btn-primary:hover { background:#ff5aa6; }
 .real-home .feat-seven .feat-btn-ghost { border:1px solid rgba(255,47,143,.45); color:#FF2F8F; }
 .real-home .feat-seven .feat-btn-ghost:hover { border-color:#FF2F8F; background:rgba(255,47,143,.08); }
-/* 2026-12-07: Seven course card (Johns Hopkins Odyssey) in JHU brand colours per Matt: Heritage Blue #002D72,
-   Spirit Blue #68ACE5, Medium Blue #0077D8, Gold #F1C400 (brand.jhu.edu). Colours only: no JHU shield, seal or logo. */
-.real-home .feat-jhu { background:#002D72; border-top:4px solid #68ACE5; }
-.real-home .feat-jhu .feat-pill { background:#68ACE5; color:#002D72; }
-.real-home .feat-jhu .feat-title { font-family:'Lora',Georgia,serif; font-weight:700; font-size:24px; text-transform:uppercase; color:#FFFFFF; }
-.real-home .feat-jhu .feat-desc { color:rgba(255,255,255,.82); }
-.real-home .feat-jhu .feat-btn-primary { background:#F1C400; color:#002D72; }
-.real-home .feat-jhu .feat-btn-primary:hover { background:#FFD43B; }
-.real-home .course-panel { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px 18px; text-align:center; background:linear-gradient(180deg, #0077D8 0%, #002D72 72%); }
-.real-home .course-panel-kicker { font-family:'Source Serif 4',Georgia,serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#FFFFFF; }
-.real-home .course-panel-seven { font-family:'Lora',Georgia,serif; font-weight:700; font-size:clamp(90px,30cqw,150px); line-height:.9; color:#F1C400; }
-.real-home .course-panel-title { font-family:'Lora',Georgia,serif; font-weight:700; font-size:20px; line-height:1.2; text-transform:uppercase; letter-spacing:.04em; color:#FFFFFF; }
-.real-home .course-panel-q { font-family:'Lora',Georgia,serif; font-style:italic; font-size:16px; color:#68ACE5; }
+/* 2026-12-07: Odyssey course, "lecture notebook" look per Matt (option B, no session dates): a page of lined
+   notebook paper with a margin rule and a tilted print, so it reads as a course built on Seven, not a book.
+   JHU colours for the ink (brand.jhu.edu): Heritage Blue #002D72, Medium Blue #0077D8, Spirit Blue #68ACE5 rules. */
+.real-home .course-note { position:relative; margin-top:20px; display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:center; padding:34px 44px 34px 88px; color:#002D72;
+  background-color:#FBF8F0; background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(104,172,229,.45) 31px, rgba(104,172,229,.45) 32px); box-shadow:0 14px 34px rgba(0,0,0,.35); }
+.real-home .course-note-margin { position:absolute; left:58px; top:0; bottom:0; width:2px; background:rgba(196,60,60,.55); }
+.real-home .course-note-print { margin:0; background:#fff; padding:10px 10px 14px; box-shadow:0 6px 16px rgba(0,0,0,.25); transform:rotate(-3deg); text-align:center; }
+.real-home .course-note-print img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; }
+.real-home .course-note-print figcaption { margin-top:8px; font-family:'Lora',Georgia,serif; font-style:italic; font-size:14px; color:#002D72; }
+.real-home .course-note-kicker { font-family:'Source Serif 4',Georgia,serif; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#0077D8; line-height:32px; }
+.real-home .course-note h2 { font-family:'Lora',Georgia,serif; font-weight:700; font-size:32px; line-height:1.15; color:#002D72; margin:2px 0 6px; }
+.real-home .course-note-q { font-family:'Lora',Georgia,serif; font-style:italic; font-size:19px; line-height:32px; color:#002D72; }
+.real-home .course-note-desc { font-family:'Source Serif 4',Georgia,serif; font-size:16px; line-height:32px; color:#2C2C33; margin-bottom:10px; }
+.real-home .course-note-desc a { color:#0077D8; }
+.real-home .course-note-btn { display:inline-block; font-family:'Source Serif 4',Georgia,serif; font-size:13px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; background:#002D72; color:#fff; padding:12px 20px; }
+.real-home .course-note-btn:hover { background:#0077D8; }
+.real-home .course-note--tile { margin-top:0; grid-template-columns:1fr; align-content:start; gap:20px; padding:26px 20px 26px 42px; }
+.real-home .course-note--tile .course-note-margin { left:26px; }
+.real-home .course-note--tile .course-note-print { width:78%; margin:0 auto; }
+.real-home .course-note--tile h2 { font-size:26px; }
+.real-home .course-note--tile .course-note-kicker { line-height:20px; }
+.real-home .course-note--tile .course-note-q { font-size:17px; line-height:28px; }
+.real-home .course-note--tile .course-note-desc { font-size:15px; line-height:28px; }
+@media (max-width:900px){ .real-home .course-note{ grid-template-columns:1fr; padding:28px 22px 30px 48px; gap:24px; } .real-home .course-note-margin{ left:30px; } .real-home .course-note-print{ width:190px; margin:0 auto; } }
 .real-home .feat-ni { background:#121915; border-top:4px solid #6E8C79; }
 .real-home .feat-ni .feat-pill { background:#6E8C79; color:#121915; }
 .real-home .feat-ni .feat-title { font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-style:italic; font-size:30px; color:#EDE9E2; }
@@ -667,27 +678,22 @@
         </div>
       </div>
 
-      <!-- 2026-12-07 per Matt: Noble Island shelved from the home page for now (its page stays live);
-           this slot now announces his Johns Hopkins Odyssey course on Seven. Dates per Matt:
-           Thursdays from the semester start, 28 Jan to 4 Mar 2027. -->
-      <div class="feature-card feat-jhu feat-course">
-        <div class="feat-cover-lg course-panel" role="img" aria-label="The Trouble with Seven, a Johns Hopkins Odyssey course">
-          <span class="course-panel-kicker">Johns Hopkins &middot; Odyssey</span>
-          <span class="course-panel-seven">7</span>
-          <span class="course-panel-title">The Trouble <span style="white-space:nowrap">with Seven</span></span>
-          <span class="course-panel-q">Discovered or invented?</span>
+      <section class="course-note course-note--tile" aria-labelledby="course-note-title">
+        <div class="course-note-margin" aria-hidden="true"></div>
+        <figure class="course-note-print"><img src="assets/course_matt_teaching.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Matt Goode teaching a class"><figcaption>Thursdays this winter</figcaption></figure>
+        <div class="course-note-body">
+          <p class="course-note-kicker">Johns Hopkins Odyssey<br>Winter 2027</p>
+          <h2 id="course-note-title">The Trouble <span style="white-space:nowrap">with Seven</span></h2>
+          <p class="course-note-q">Q. Was seven discovered or invented?</p>
+          <p class="course-note-desc">A six-session course built on <a href="mkirk-seven.html"><em>Seven</em></a>, m kirk&rsquo;s biography of a number.</p>
+          <a class="course-note-btn" href="https://events.jhu.edu/form/ody-27-troublewithseven-v" target="_blank" rel="noopener">Learn more and <span style="white-space:nowrap">register &rarr;</span></a>
         </div>
-        <div class="feat-body">
-          <span class="feat-pill">Teaching this winter</span>
-          <h2 class="feat-title">The Trouble <span style="white-space:nowrap">with Seven</span></h2>
-          <p class="feat-desc">Was seven discovered or invented? A Johns Hopkins Odyssey course, Thursdays, 28 January to 4 March 2027.</p>
-        </div>
-        <div class="feat-ctas">
-          <a href="https://events.jhu.edu/form/ody-27-troublewithseven-v" target="_blank" rel="noopener" class="feat-btn feat-btn-primary">Learn more and register</a>
-        </div>
+      </section>
       </div>
 
-      </div>
+      <!-- 2026-12-07 per Matt: Noble Island shelved from the home page for now (its page stays live). Its slot
+           in the grid above now holds the Johns Hopkins Odyssey course on Seven as a notebook-page tile
+           (.course-note--tile), styled as a course, not a book. -->
     </div>
 
     <!-- 2026-09-24: home grid split into two author bars per Matt (m kirk / Matt Goode); the old
