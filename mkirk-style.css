@@ -330,6 +330,8 @@ img.real-cover.img-missing{ opacity:0; }
 .catalog-card .book-title{ color:#1a1a1a; }
 .catalog-card .qa-a{ color:#333; }
 .catalog-card .qa-item{ border-bottom-color:rgba(0,0,0,.08); }
+/* 2026-12-24: .btn-outline is warm white for dark grounds, which vanished on these cream cards (1.04:1). */
+.catalog-card .btn-outline{ color:var(--ink); }
 @media(max-width:640px){ .catalog-card{ grid-template-columns:1fr; } }
 
 /* ---------- Dynamic content: carousel ---------- */
