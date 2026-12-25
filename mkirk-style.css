@@ -332,6 +332,7 @@ img.real-cover.img-missing{ opacity:0; }
 .catalog-card .qa-item{ border-bottom-color:rgba(0,0,0,.08); }
 /* 2026-12-24: .btn-outline is warm white for dark grounds, which vanished on these cream cards (1.04:1). */
 .catalog-card .btn-outline{ color:var(--ink); }
+.catalog-card .qa-num{ color:var(--taupe); }
 @media(max-width:640px){ .catalog-card{ grid-template-columns:1fr; } }
 
 /* ---------- Dynamic content: carousel ---------- */
