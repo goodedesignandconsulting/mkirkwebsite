@@ -1,0 +1,34 @@
+# Checks the m kirk Substack four times a day and publishes any new essay at /essays/.
+# To run it at once: Actions, "Mirror Substack essays", Run workflow.
+name: Mirror Substack essays
+
+on:
+  schedule:
+    - cron: "17 11,14,17,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: mirror-substack
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4==4.12.3
+      - run: python3 scripts/mirror-substack.py
+      - name: Publish new or edited essays
+        run: |
+          git add essays index.html sitemap.xml 2>/dev/null || git add index.html sitemap.xml
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "Substack mirror"
+          git config user.email "matt@thatsgoodedesign.com"
+          git commit -m "Essays: mirror from Substack"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
