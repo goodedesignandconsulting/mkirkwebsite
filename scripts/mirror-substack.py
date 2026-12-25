@@ -1,31 +1,35 @@
 #!/usr/bin/env python3
 """Mirror the m kirk Substack onto mkirkwrites.com.
 
-Reads the Substack feed and writes:
-  essays/posts.json          every essay seen so far (the feed only carries the newest)
+Substack blocks automatic visitors, so each essay comes from the email Substack
+sends to subscribers. A daily scheduled task saves that email and runs this. It writes:
+  essays/posts.json          every essay so far
   essays/<slug>/index.html   one page per essay
   essays/index.html          the full list
   index.html                 the three newest and the nav link, between the ESSAYS markers
   sitemap.xml                between the ESSAYS markers
 
 Run from the repo root:
-  python3 scripts/mirror-substack.py             fetch the live feed
-  python3 scripts/mirror-substack.py file.xml    use a saved feed (for testing)
+  python3 scripts/mirror-substack.py --email saved.html   add or update one essay
+  python3 scripts/mirror-substack.py feed.xml             use a saved feed
 
-With no published essays it writes nothing. If the feed can't be read it stops
-with an error and changes nothing. An essay edited on Substack is updated here;
-one deleted on Substack stays until it is removed from posts.json by hand.
+The email file is the message's HTML body. If only the essay's own HTML was
+saved, add --title, --date YYYY-MM-DD and, if there is one, --subtitle.
+If anything is missing it stops with an error and changes nothing. An essay
+edited or deleted on Substack has to be changed here by hand: Substack does not
+email edits.
 """
+import argparse
+import base64
 import datetime
 import html
 import json
 import os
 import re
-import sys
-import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup, Comment
 
@@ -91,12 +95,51 @@ def clean(raw):
     return dashes(str(s)).strip()
 
 
-def read_feed(src):
-    if src:
-        data = open(src, "rb").read()
+def plain_link(u):
+    """Emails wrap links in redirects that carry the reader's own token. Undo that."""
+    m = re.match(r"https://substack\.com/redirect/2/([\w-]+)", u or "")
+    if m:
+        part = m[1] + "=" * (-len(m[1]) % 4)
+        try:
+            return json.loads(base64.urlsafe_b64decode(part))["e"]
+        except (ValueError, KeyError):
+            return "https://substack.com"
+    if re.match(r"https://substack\.com/redirect/", u or ""):
+        return u.split("?")[0]
+    return u
+
+
+def read_email(path, title, subtitle, date):
+    s = BeautifulSoup(open(path, encoding="utf-8").read(), "html.parser")
+    body = s.select_one("div.body.markup")
+    if body:
+        head, sub, when = s.select_one(".post-title"), s.select_one("h3.subtitle, .subtitle"), s.select_one("time[datetime]")
+        title = title or (head.get_text(" ", strip=True) if head else "")
+        subtitle = subtitle or (sub.get_text(" ", strip=True) if sub else "")
+        if not date and when:
+            t = datetime.datetime.fromisoformat(when["datetime"].replace("Z", "+00:00"))
+            date = t.astimezone(ZoneInfo("America/New_York")).date().isoformat()
     else:
-        req = urllib.request.Request(SUBSTACK + "/feed", headers={"User-Agent": "mkirkwrites.com essay mirror"})
-        data = urllib.request.urlopen(req, timeout=30).read()
+        body = s
+    if not (title and date):
+        raise SystemExit("Title or date missing. Nothing changed.")
+    datetime.date.fromisoformat(date)
+    for a in body.find_all("a"):
+        if a.get("href"):
+            a["href"] = plain_link(a["href"])
+    text = clean(str(body))
+    words = len(BeautifulSoup(text, "html.parser").get_text(" ").split())
+    if words < 50:
+        raise SystemExit(f"Only {words} words found, so this is not a whole essay. Nothing changed.")
+    title = dashes(title).strip()
+    slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"[\u2018\u2019']", "", title.lower())).strip("-")
+    print(f"{title!r}, {date}, {words} words, /essays/{slug}/")
+    return [{"slug": slug, "title": title, "subtitle": dashes(subtitle or "").strip(),
+             "date": date, "url": f"{SUBSTACK}/p/{slug}", "html": text}]
+
+
+def read_feed(src):
+    data = open(src, "rb").read()
     channel = ET.fromstring(data).find("channel")
     if channel is None:
         raise SystemExit("This is not a Substack feed. Nothing changed.")
@@ -237,7 +280,14 @@ def between(path, block, mark="ESSAYS"):
 
 
 def main():
-    fresh = read_feed(sys.argv[1] if len(sys.argv) > 1 else None)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("feed", nargs="?")
+    for o in ("--email", "--title", "--subtitle", "--date"):
+        ap.add_argument(o)
+    a = ap.parse_args()
+    if not (a.email or a.feed):
+        ap.error("give --email FILE or a saved feed")
+    fresh = read_email(a.email, a.title, a.subtitle, a.date) if a.email else read_feed(a.feed)
     store = os.path.join(ROOT, "essays", "posts.json")
     posts = {p["slug"]: p for p in (json.load(open(store, encoding="utf-8")) if os.path.exists(store) else [])}
     posts.update({p["slug"]: p for p in fresh})
