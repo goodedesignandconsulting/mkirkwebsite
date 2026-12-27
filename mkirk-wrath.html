@@ -154,12 +154,7 @@
   #page-wrath .wr-pov{ max-width:1100px; margin:0 auto; padding:16px 32px 56px; }
   #page-wrath .wr-pov-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
   #page-wrath .wr-pov-card{ background:var(--ink2); border:1px solid rgba(196,154,82,.22); border-top:3px solid var(--wrath-accent); padding:26px 24px; position:relative; }
-  #page-wrath .wr-pov-photo{ width:calc(100% + 48px); margin:-26px -24px 20px; aspect-ratio:3/4; object-fit:cover; object-position:top center; display:block; filter:grayscale(25%); }
-  #page-wrath .wr-pov-photo.img-missing{ display:none; }
-  #page-wrath .wr-pov-photo-ph{ display:none; width:calc(100% + 48px); margin:-26px -24px 20px; aspect-ratio:3/4; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; position:relative; border:2px dashed rgba(196,154,82,.35); background:rgba(255,255,255,.02); }
-  #page-wrath .wr-pov-card.photo-missing .wr-pov-photo-ph{ display:flex; }
-  #page-wrath .wr-pov-photo-ph .cp-flag{ position:absolute; top:10px; left:10px; right:10px; font-family:Arial,sans-serif; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:rgba(242,240,236,.4); }
-  #page-wrath .wr-pov-photo-ph .cp-title{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:23px; color:rgba(242,240,236,.8); }
+  #page-wrath .wr-pov-photo{ width:calc(100% + 48px); max-width:none; height:auto; margin:-26px -24px 20px; aspect-ratio:732/834; object-fit:cover; object-position:top center; display:block; filter:grayscale(25%); }
   #page-wrath .wr-pov-num{ font-family:'GFS Didot',serif; font-size:47.5px; line-height:1; color:rgba(196,154,82,.18); position:absolute; top:16px; right:18px; }
   #page-wrath .wr-pov-role{ font-family:'Source Serif 4',serif; font-style:italic; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--wrath-accent); margin-bottom:8px; }
   #page-wrath .wr-pov-name{ font-family:'GFS Didot',serif; font-size:25.5px; color:var(--wrath-title); margin-bottom:12px; text-transform:uppercase; letter-spacing:.01em; }
@@ -399,8 +394,7 @@
     <div class="wr-pov-grid">
       <div class="wr-pov-card">
         <div class="wr-pov-num">I</div>
-        <img loading="lazy" decoding="async" width="800" height="1000" class="wr-pov-photo" src="assets/char_wrath_ellis.webp" alt="Archie Ellis" onerror="this.classList.add('img-missing'); this.closest('.wr-pov-card').classList.add('photo-missing')">
-        <div class="wr-pov-photo-ph"><span class="cp-flag">Placeholder photo</span><span class="cp-title">Archie Ellis</span></div>
+        <img loading="lazy" decoding="async" width="732" height="834" class="wr-pov-photo" src="assets/home_wrath_ellis.jpg" alt="Captain Archie Ellis, a British officer with a medal on his tunic">
         <div class="wr-pov-role">Achilles</div>
         <h3 class="wr-pov-name">Archie Ellis</h3>
         <p class="wr-pov-desc">Captain, B Company. Victoria Cross recipient. 1912 Olympic gold medalist. Built from two real men: Admiral Nelson supplies the wrath – at Trafalgar he went into battle with four orders of chivalry sewn to his coat, which is how a French marksman picked him out and killed him. Ellis wears his ribbons into action the same way. The finest officer in the Salient – until an order he refuses to follow costs two hundred and forty-seven men their lives.</p>
@@ -408,8 +402,7 @@
       </div>
       <div class="wr-pov-card">
         <div class="wr-pov-num">II</div>
-        <img loading="lazy" decoding="async" width="800" height="1000" class="wr-pov-photo" src="assets/char_wrath_eck.webp" alt="Harald Eck" onerror="this.classList.add('img-missing'); this.closest('.wr-pov-card').classList.add('photo-missing')">
-        <div class="wr-pov-photo-ph"><span class="cp-flag">Placeholder photo</span><span class="cp-title">Harald Eck</span></div>
+        <img loading="lazy" decoding="async" width="732" height="834" class="wr-pov-photo" src="assets/home_wrath_eck.jpg" alt="Hauptmann Harald Eck, a German officer with an Iron Cross">
         <div class="wr-pov-role">Hector</div>
         <h3 class="wr-pov-name">Harald Eck</h3>
         <p class="wr-pov-desc">Hauptmann. Forty-one, a civil engineer from Dresden, fifteen years into building bridges and lock gates when the mobilization orders came. He left his plans on the drafting table, told his wife Clara he'd be back before anything needed deciding, and went. He has known for weeks what's coming. He is holding his regiment together anyway.</p>
