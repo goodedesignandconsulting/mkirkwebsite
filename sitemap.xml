@@ -81,5 +81,7 @@
     <priority>0.6</priority>
   </url>
   <!-- ESSAYS:START (scripts/mirror-substack.py) -->
-  <!-- ESSAYS:END -->
+  <url><loc>https://mkirkwrites.com/essays/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://mkirkwrites.com/essays/a-kiss-on-the-hands/</loc><lastmod>2026-12-27</lastmod></url>
+<!-- ESSAYS:END -->
 </urlset>

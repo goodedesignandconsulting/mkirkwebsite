@@ -15,6 +15,9 @@ Run from the repo root:
 
 The email file is the message's HTML body. If only the essay's own HTML was
 saved, add --title, --date YYYY-MM-DD and, if there is one, --subtitle.
+The first picture in an essay becomes its thumbnail. To add artwork yourself, use
+--image /assets/essays/name.jpg --alt "What it shows": it goes at the top of the
+essay and is used for the thumbnail and the link preview.
 If anything is missing it stops with an error and changes nothing. An essay
 edited or deleted on Substack has to be changed here by hand: Substack does not
 email edits.
@@ -63,6 +66,10 @@ def safe_url(u):
     return urlparse(u or "").scheme in ("https", "http", "mailto") or (u or "").startswith("#")
 
 
+def picture(u):
+    return bool(u) and (urlparse(u).scheme == "https" or u.startswith("/assets/"))
+
+
 def clean(raw):
     s = BeautifulSoup(raw, "html.parser")
     for c in s.find_all(string=lambda t: isinstance(t, Comment)):
@@ -79,12 +86,14 @@ def clean(raw):
             el.unwrap()
             continue
         for a in list(el.attrs):
-            if a not in ATTRS.get(el.name, ()):
+            if el.name == "figure" and a == "class" and "es-right" in el["class"]:
+                el["class"] = "es-right"
+            elif a not in ATTRS.get(el.name, ()):
                 del el[a]
         if el.name == "a" and not safe_url(el.get("href")):
             el.unwrap()
         elif el.name == "img":
-            if urlparse(el.get("src", "")).scheme != "https":
+            if not picture(el.get("src")):
                 el.decompose()
             else:
                 el["alt"] = el.get("alt", "")
@@ -109,7 +118,7 @@ def plain_link(u):
     return u
 
 
-def read_email(path, title, subtitle, date):
+def read_email(path, title, subtitle, date, image=None, alt=None):
     s = BeautifulSoup(open(path, encoding="utf-8").read(), "html.parser")
     body = s.select_one("div.body.markup")
     if body:
@@ -133,9 +142,20 @@ def read_email(path, title, subtitle, date):
         raise SystemExit(f"Only {words} words found, so this is not a whole essay. Nothing changed.")
     title = dashes(title).strip()
     slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"[\u2018\u2019']", "", title.lower())).strip("-")
+    if image and not (picture(image) and alt):
+        raise SystemExit("--image needs an https or /assets/ address, and --alt. Nothing changed.")
     print(f"{title!r}, {date}, {words} words, /essays/{slug}/")
     return [{"slug": slug, "title": title, "subtitle": dashes(subtitle or "").strip(),
-             "date": date, "url": f"{SUBSTACK}/p/{slug}", "html": text}]
+             "date": date, "url": f"{SUBSTACK}/p/{slug}", "html": text,
+             **({"image": image, "alt": alt} if image else {})}]
+
+
+def thumb(p):
+    """The essay's own artwork, or else its first picture."""
+    if p.get("image"):
+        return p["image"]
+    img = BeautifulSoup(p["html"], "html.parser").find("img")
+    return img["src"] if img else None
 
 
 def read_feed(src):
@@ -176,15 +196,25 @@ CSS = """
 .es-more{margin-top:52px;padding-top:26px;border-top:1px solid rgba(20,24,28,.25);display:flex;flex-wrap:wrap;gap:6px 28px}
 .es-more a,.es-top a{display:inline-block;padding:10px 0}
 .es-list{list-style:none;margin-top:44px}
-.es-list li{padding:26px 0;border-top:1px solid rgba(20,24,28,.25)}
+.es-art{display:block;width:100%;height:auto;margin-top:32px}
+.es-body figure.es-right{float:right;width:44%;margin:6px 0 18px 28px}
+.es-body figure img{display:block;width:100%}
+@media(max-width:560px){.es-body figure.es-right{float:none;width:auto;margin:1.15em 0 0}}
+.es-list li{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:flex-start;padding:26px 0;border-top:1px solid rgba(20,24,28,.25)}
+.es-list li>div{flex:999 1 280px;min-width:0}
+.es-thumb{flex:0 1 210px}
+.es-thumb img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
 .es-list h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:30px;line-height:1.2}
 .es-list h2 a{color:var(--ink);text-decoration:none}
 .es-list h2 a:hover{text-decoration:underline}
+@media(max-width:480px){.site-nav .nav-inner{padding:12px 24px}.site-nav .nav-links{gap:20px}}
 .es a:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
 """
 
 
-def shell(title, desc, path, main, kind="website"):
+def shell(title, desc, path, main, kind="website", image=None):
+    image = image or "/assets/og/og_default.jpg"
+    image = SITE + image if image.startswith("/") else image
     url = f"{SITE}{path}"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -200,7 +230,7 @@ def shell(title, desc, path, main, kind="website"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/og/og_default.jpg">
+<meta property="og:image" content="{esc(image)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300&display=swap" rel="stylesheet">
@@ -245,19 +275,21 @@ def essay_page(p):
 <h1>{esc(p['title'])}</h1>
 {f'<p class="es-sub">{esc(p["subtitle"])}</p>' if p['subtitle'] else ''}
 <p class="es-date"><time datetime="{p['date']}">{nice(p)}</time></p>
+{f'<img class="es-art" src="{esc(p["image"])}" alt="{esc(p["alt"])}">' if p.get("image") else ''}
 <div class="es-body">
 {p['html']}
 </div>
 </article>
 <div class="es-more"><a href="{SUBSTACK}/subscribe">Get the next essay by email</a><a href="{esc(p['url'])}">Comment on Substack</a></div>"""
-    return shell(f"{p['title']} – m kirk", p["subtitle"] or INTRO, f"/essays/{p['slug']}/", main, "article")
+    return shell(f"{p['title']} – m kirk", p["subtitle"] or INTRO, f"/essays/{p['slug']}/", main, "article", thumb(p))
 
 
 def items(posts, tag):
     return "\n".join(
-        f'<li><{tag}><a href="/essays/{p["slug"]}/">{esc(p["title"])}</a></{tag}>'
+        '<li>' + (f'<a class="es-thumb" href="/essays/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{esc(thumb(p))}" alt="" loading="lazy"></a>' if thumb(p) else "")
+        + f'<div><{tag}><a href="/essays/{p["slug"]}/">{esc(p["title"])}</a></{tag}>'
         + (f'<p>{esc(p["subtitle"])}</p>' if p["subtitle"] else "")
-        + f'<p class="es-date"><time datetime="{p["date"]}">{nice(p)}</time></p></li>' for p in posts)
+        + f'<p class="es-date"><time datetime="{p["date"]}">{nice(p)}</time></p></div></li>' for p in posts)
 
 
 def write(path, text):
@@ -282,15 +314,17 @@ def between(path, block, mark="ESSAYS"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("feed", nargs="?")
-    for o in ("--email", "--title", "--subtitle", "--date"):
+    for o in ("--email", "--title", "--subtitle", "--date", "--image", "--alt"):
         ap.add_argument(o)
     a = ap.parse_args()
     if not (a.email or a.feed):
         ap.error("give --email FILE or a saved feed")
-    fresh = read_email(a.email, a.title, a.subtitle, a.date) if a.email else read_feed(a.feed)
+    fresh = read_email(a.email, a.title, a.subtitle, a.date, a.image, a.alt) if a.email else read_feed(a.feed)
     store = os.path.join(ROOT, "essays", "posts.json")
     posts = {p["slug"]: p for p in (json.load(open(store, encoding="utf-8")) if os.path.exists(store) else [])}
-    posts.update({p["slug"]: p for p in fresh})
+    for p in fresh:  # keep artwork that was added here when an essay is read again
+        old = posts.get(p["slug"], {})
+        posts[p["slug"]] = {**{k: old[k] for k in ("image", "alt") if k in old}, **p}
     if not posts:
         print("No essays published yet. Nothing changed.")
         return
@@ -306,11 +340,13 @@ def main():
 </ul>"""))
     serif = "font-family:Fraunces,Georgia,serif"
     rows = "\n".join(
-        f'<article style="padding:{"0 0 26px" if i == 0 else "26px 0"};{"" if i == 0 else "border-top:1px solid rgba(20,24,28,.25)"}">'
+        f'<article style="padding:{"0 0 26px" if i == 0 else "26px 0"};{"" if i == 0 else "border-top:1px solid rgba(20,24,28,.25)"};display:flex;flex-wrap:wrap;gap:16px 26px;align-items:flex-start">'
+        + (f'<a href="/essays/{p["slug"]}/" tabindex="-1" aria-hidden="true" style="flex:0 1 230px"><img src="{esc(thumb(p))}" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/630;object-fit:cover"></a>' if thumb(p) else "")
+        + '<div style="flex:999 1 280px;min-width:0">'
         f'<h3 style="margin:0;{serif};font-weight:400;font-size:30px;line-height:1.2">'
         f'<a href="/essays/{p["slug"]}/" style="color:#14181C;text-decoration:none">{esc(p["title"])}</a></h3>'
         + (f'<p style="margin:8px 0 0">{esc(p["subtitle"])}</p>' if p["subtitle"] else "")
-        + f'<p style="margin:6px 0 0;color:#5F4C40;font-size:16px"><time datetime="{p["date"]}">{nice(p)}</time></p></article>'
+        + f'<p style="margin:6px 0 0;color:#5F4C40;font-size:16px"><time datetime="{p["date"]}">{nice(p)}</time></p></div></article>'
         for i, p in enumerate(posts[:3]))
     link = 'style="color:#8A3A20;padding:10px 0"'
     between("index.html", f"""<section id="essays" aria-labelledby="essays-title" style="background:#EAE0D0;color:#14181C;padding:clamp(52px,6vw,80px) 0">
