@@ -1,0 +1,20 @@
+/* WRATH buy button, shared by the home, Books, Wrath and launch pages.
+   A band of light crosses the button twice as the page opens (over within 5 seconds)
+   and again on hover, when the button lifts and the arrow moves. No motion for
+   visitors who ask their device for less. */
+.wrath-buy{position:relative;isolation:isolate;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.wrath-buy::before{content:"";position:absolute;top:0;bottom:0;left:0;z-index:-1;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+  transform:translateX(-110%) skewX(-18deg)}
+.wrath-buy::after{content:"\2192";content:"\2192" / "";display:inline-block;margin-left:.6em!important;transition:transform .25s ease}
+.wrath-buy--lg{font-size:21px;padding:19px 36px!important}
+@media(prefers-reduced-motion:no-preference){
+  .wrath-buy::before{animation:wrath-sheen 1.3s ease-in-out .9s 1,wrath-sheen 1.3s ease-in-out 3.2s 1}
+  .wrath-buy:hover,.wrath-buy:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .wrath-buy:hover::before,.wrath-buy:focus-visible::before{animation:wrath-sheen-hover .8s ease-out 1}
+  .wrath-buy:hover::after,.wrath-buy:focus-visible::after{transform:translateX(6px)}
+  .wrath-buy:active{transform:translateY(0);box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.wrath-buy,.wrath-buy::after{transition:none}}
+@keyframes wrath-sheen{from{transform:translateX(-110%) skewX(-18deg)}to{transform:translateX(330%) skewX(-18deg)}}
+@keyframes wrath-sheen-hover{from{transform:translateX(-110%) skewX(-18deg)}to{transform:translateX(330%) skewX(-18deg)}}
